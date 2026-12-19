@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Écris un texte, choisis une voix française et télécharge une vidéo MP4 avec la voix off et les sous-titres incrustés."
+    />
+    <title>Voix &amp; Vidéo — Générateur de vidéos sous-titrées</title>
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#formulaire">Aller au formulaire</a>
+
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Voix et Vidéo, accueil">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          <span>Voix &amp; Vidéo</span>
+        </a>
+        <span class="header-note">Gratuit · Sans compte</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">Voix off + sous-titres</p>
+          <h1 id="page-title">Ton texte devient <em>une vidéo.</em></h1>
+          <p class="lede">
+            Écris ou colle ton script, choisis une voix française, et télécharge une vidéo MP4
+            avec les sous-titres déjà intégrés.
+          </p>
+        </section>
+
+        <div class="workspace">
+          <section class="panel form-panel" id="formulaire" aria-labelledby="form-title">
+            <div class="panel-heading">
+              <h2 id="form-title">Crée ta vidéo</h2>
+              <button type="button" class="text-button" id="sample-button">Utiliser un exemple</button>
+            </div>
+
+            <form id="video-form" novalidate>
+              <div class="field">
+                <div class="label-row">
+                  <label for="text">Ton texte ou ton script</label>
+                  <span class="counter" id="char-count" aria-live="polite">0 / 2 000</span>
+                </div>
+                <textarea
+                  id="text"
+                  name="text"
+                  rows="8"
+                  spellcheck="true"
+                  autocomplete="off"
+                  placeholder="Écris ici quelques phrases. Exemple : Bienvenue dans cette vidéo ! Aujourd'hui, je te présente une idée simple et utile."
+                  aria-describedby="text-error"
+                ></textarea>
+                <p class="field-error" id="text-error" role="alert" hidden></p>
+              </div>
+
+              <fieldset class="field">
+                <legend>Format de la vidéo</legend>
+                <div class="choice-grid format-grid" id="format-options"></div>
+              </fieldset>
+
+              <div class="field">
+                <label for="voice">Voix</label>
+                <div class="select-wrap">
+                  <select id="voice" name="voice" required></select>
+                </div>
+              </div>
+
+              <fieldset class="field">
+                <legend>Fond animé</legend>
+                <div class="choice-grid theme-grid" id="theme-options"></div>
+              </fieldset>
+
+              <button type="submit" class="primary-button" id="submit-button" disabled>
+                <span class="button-label">Générer la vidéo</span>
+                <span class="button-icon" aria-hidden="true">→</span>
+              </button>
+
+              <p class="privacy-note">
+                La voix est créée par le service en ligne Microsoft Edge : il faut Internet, et le
+                texte lui est envoyé. Aucune clé n'est demandée.
+              </p>
+            </form>
+          </section>
+
+          <section class="panel result-panel" id="result-panel" aria-labelledby="result-title">
+            <div class="panel-heading">
+              <h2 id="result-title">Résultat</h2>
+              <span class="badge" id="result-badge" hidden></span>
+            </div>
+
+            <div id="result-empty" class="result-empty">
+              <div class="poster-stack" aria-hidden="true">
+                <div class="poster poster-back"></div>
+                <div class="poster poster-front">
+                  <span class="poster-play">▶</span>
+                  <span class="poster-line w80"></span>
+                  <span class="poster-line w55"></span>
+                </div>
+              </div>
+              <p class="empty-title">Ta vidéo apparaîtra ici.</p>
+              <p class="empty-copy">
+                Écris quelques phrases, puis lance la génération. Tout se fait sur cette page.
+              </p>
+            </div>
+
+            <div id="result-loading" class="result-loading" aria-live="polite" hidden>
+              <div class="loading-top">
+                <span class="spinner" aria-hidden="true"></span>
+                <p id="loading-message">En attente…</p>
+              </div>
+              <div
+                class="progress"
+                id="progress-track"
+                role="progressbar"
+                aria-label="Avancement de la génération"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="8"
+              >
+                <span id="progress-fill"></span>
+              </div>
+              <ol class="steps" id="steps">
+                <li data-step="0"><span class="step-dot"></span>Voix</li>
+                <li data-step="1"><span class="step-dot"></span>Sous-titres</li>
+                <li data-step="2"><span class="step-dot"></span>Montage</li>
+              </ol>
+              <p class="loading-hint">
+                Cela prend quelques dizaines de secondes. Garde cette page ouverte.
+              </p>
+            </div>
+
+            <div id="result-error" class="result-error" role="alert" hidden>
+              <span class="error-icon" aria-hidden="true">!</span>
+              <p class="error-title">La vidéo n'a pas pu être créée.</p>
+              <p id="error-message"></p>
+              <button type="button" class="secondary-button" id="retry-button">Réessayer</button>
+            </div>
+
+            <div id="result-done" class="result-done" hidden>
+              <div class="video-frame" id="video-frame">
+                <video id="result-video" controls playsinline preload="metadata"></video>
+              </div>
+              <div class="done-meta">
+                <p class="done-title">Ta vidéo est prête.</p>
+                <p class="done-details" id="done-details"></p>
+              </div>
+              <div class="download-actions">
+                <a class="primary-button" id="download-video" href="#" download>
+                  <span>Télécharger la vidéo MP4</span>
+                  <span class="button-icon" aria-hidden="true">↓</span>
+                </a>
+                <a class="secondary-button" id="download-srt" href="#" download>
+                  Télécharger les sous-titres SRT
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="how" aria-labelledby="how-title">
+          <h2 id="how-title">Comment ça marche ?</h2>
+          <ol class="how-list">
+            <li>
+              <span class="how-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Écris ton texte.</strong>
+                <p>Quelques phrases suffisent. Les sous-titres suivent les phrases et la ponctuation.</p>
+              </div>
+            </li>
+            <li>
+              <span class="how-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Choisis ta voix et ton format.</strong>
+                <p>Vertical pour le téléphone, horizontal pour YouTube.</p>
+              </div>
+            </li>
+            <li>
+              <span class="how-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Télécharge ta vidéo.</strong>
+                <p>Le MP4 est prêt à partager. Le fichier SRT est fourni en plus.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        Générateur de vidéos · Voix : edge-tts · Montage : ffmpeg
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="noscript">
+        Cette application a besoin de JavaScript pour créer la vidéo. Active JavaScript, puis
+        recharge la page.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
