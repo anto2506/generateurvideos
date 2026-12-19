@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+data/
+.tools/
+app/assets/fonts/*.ttf
+app/assets/fonts/*.part
+node_modules/
+dist/
+.DS_Store
